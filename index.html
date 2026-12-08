@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل الشامل للاختبار - CEE</title>
+    <!-- استدعاء مكتبة تحويل HTML إلى صورة -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+        
+        :root {
+            --bg-color: #f4f7fb;
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert {
+            background-color: #fffbeb;
+            border-right: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .alert h3 { color: #b45309; margin-bottom: 1rem; }
+        .alert li { margin-bottom: 0.5rem; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            background: #f8fafc;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid transparent;
+        }
+
+        .card-header h2 { font-size: 1.3rem; color: var(--primary); }
+        .card.open .card-header { border-bottom: 1px solid #e2e8f0; }
+        .card.open .icon { transform: rotate(180deg); }
+        
+        .card-body {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .card.open .card-body {
+            max-height: 8000px;
+            padding: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 1.5rem 0 0.5rem 0;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .exact-question {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            direction: ltr;
+            text-align: left;
+            border-left: 4px solid var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .keyword {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: my-counter;
+        }
+
+        .steps li {
+            position: relative;
+            padding-right: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .steps li::before {
+            content: counter(my-counter);
+            counter-increment: my-counter;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .math-block {
+            direction: ltr;
+            text-align: left;
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+
+        .trick-box {
+            background: #fee2e2;
+            border-right: 4px solid var(--danger);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+
+        .trick-box h4 { color: #b91c1c; margin-bottom: 0.5rem; }
+
+        .calc-box {
+            background: #d1fae5;
+            border-right: 4px solid var(--success);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+
+        .calc-box h4 { color: #047857; margin-bottom: 0.5rem; }
+
+        /* Test Yourself Section */
+        .test-yourself {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px dashed #cbd5e1;
+        }
+
+        .test-yourself h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .test-layout {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .capture-target {
+            flex: 1;
+            min-width: 300px;
+            background: #ffffff;
+            padding: 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .canvas-container {
+            margin-top: 1rem;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            background: #111827; /* Dark background */
+            position: relative;
+        }
+
+        canvas {
+            width: 100%;
+            height: 600px; /* Bigger canvas */
+            cursor: crosshair;
+            touch-action: none;
+            display: block;
+            background: transparent;
+        }
+
+        .calc-container {
+            width: 330px;
+            background: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 20px;
+        }
+
+        .calc-display {
+            width: 100%;
+            height: 50px;
+            text-align: left;
+            direction: ltr;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-family: monospace;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .calc-btn {
+            padding: 12px 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            background: #e2e8f0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .calc-btn:hover { background: #cbd5e1; }
+        .calc-btn.op { background: #bfdbfe; color: #1e40af; }
+        .calc-btn.op:hover { background: #93c5fd; }
+        .calc-btn.func { background: #e0e7ff; color: #4338ca; font-size: 0.95rem; }
+        .calc-btn.eq { background: var(--primary); color: white; }
+        .calc-btn.eq:hover { background: #1d4ed8; }
+        .calc-btn.clear { background: #fee2e2; color: #b91c1c; }
+
+        .test-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-export { background: var(--success); color: white; }
+        .btn-clear { background: var(--danger); color: white; }
+        .btn:hover { opacity: 0.9; }
+
+        @media (max-width: 768px) {
+            .calc-container { width: 100%; position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>الدليل الشامل للاختبار - النسخة المدمجة</h1>
+        <p>المرجع السريع للمسائل الحسابية - م. ريان البناي</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('env', this)">هندسة البيئة (Environmental)</button>
+            <button class="tab-btn" onclick="openTab('hydro', this)">المياه الجوفية (Hydrology)</button>
+        </div>
+
+        <!-- ==============================================
+             ENVIRONMENTAL ENGINEERING TAB 
+             ============================================== -->
+        <div id="env" class="tab-content active">
+            
+            <div class="alert">
+                <h3>⚠️ قسم المراجعة: مصطلحات وفخوخ البيئة</h3>
+                <ul>
+                    <li><strong>التحويل من (m³/s) إلى (m³/d):</strong> أهم فخ! معظم القوانين تطلب اليوم، بينما المعطى ثواني. <b>اضرب دائماً في 86,400</b>.</li>
+                    <li><strong>وحدات الكثافة واللزوجة (Grit Chamber):</strong> اللزوجة تُعطى في الجدول بوحدة (mPa·s)، اقسمها على 1000 لتصبح جاهزة للقانون (kg/m·s).</li>
+                    <li><strong>وحدات F/M Ratio:</strong> التركيز للـ BOD والـ MLSS يُعطى عادةً (mg/L). لا تحوله إلى kg! الـ mg/L في البسط يطير مع الـ mg/L في المقام.</li>
+                    <li><strong>علاقة أبعاد غرفة إزالة الرمال (Grit Chamber):</strong> ركز على نص السؤال "depth must be 1.5 times the width". هذا يعني D = 1.5W. المساحة Ax = 1.5W².</li>
+                </ul>
+            </div>
+
+            <!-- Env Example 1 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h2>1. تصميم غرفة إزالة الرمال (Grit Chamber Design)</h2>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="section-title">نص السؤال (كما في السلايدات)</div>
+                    <div class="exact-question">
+                        Design a grit chamber to remove sand particles (ρ<sub>p</sub> = 2650 kg/m³) with a mean diameter of 0.21 mm. Assume the sand is spherical and the temperature of the wastewater is 20 °C. The wastewater flow is 10,000 m³/d. A velocity of 0.3 m/s will be automatically maintained, and the depth must be 1.5 times the width at maximum flow.
+                    </div>
+
+                    <div class="section-title">شرح مبسط للسؤال</div>
+                    <p>المطلوب حساب أبعاد الحوض (العرض W، العمق D، الطول L) الذي سيجعل حبة الرمل تنزل لقاع الحوض قبل أن يخرج الماء من الجهة الأخرى.</p>
+
+                    <div class="section-title">الكلمات المفتاحية (Givens)</div>
+                    <div class="keywords">
+                        <span class="keyword">Design a grit chamber</span>
+                        <span class="keyword">temperature = 20 °C (لاستخراج μ و ρ للماء)</span>
+                        <span class="keyword">diameter = 0.21 mm</span>
+                        <span class="keyword">depth = 1.5 times the width</span>
+                    </div>
+
+                    <div class="section-title">خطوات الحل</div>
+                    <ul class="steps">
+                        <li>
+                            <strong>حساب سرعة الترسيب (Settling Velocity - v<sub>s</sub>):</strong> باستخدام قانون ستوكس. من جدول الخصائص عند حرارة 20، نجد أن: ρ<sub>w</sub> = 998 ، و μ = 1.002 × 10⁻³. قطر الحبة (d) نحوله للمتر بالضرب في 10⁻³.
+                            <div class="math-block">
+                                v<sub>s</sub> = [g(ρ<sub>p</sub> - ρ<sub>w</sub>)d²] / [18μ]<br>
+                                v<sub>s</sub> = [9.8(2650 - 998)(0.21 × 10⁻³)²] / [18 × (1.002 × 10⁻³)]<br>
+                                v<sub>s</sub> = 0.039 m/s
+                            </div>
+                        </li>
+                        <li>
+                            <strong>حساب المساحة المقطعية (Cross-sectional area - A<sub>x</sub>):</strong> نقسم التدفق Q على سرعة التدفق الأفقية (v).
+                            <div class="math-block">
+                                A<sub>x</sub> = Q / v<br>
+                                Q (m³/s) = 10,000 / 86400 = 0.1157 m³/s<br>
+                                A<sub>x</sub> = 0.1157 / 0.3 = 0.386 m² ≈ 0.39 m²
+                            </div>
+                        </li>
+                        <li>
+                            <strong>حساب العرض (W) والعمق (D):</strong> نعلم أن D = 1.5W. والمساحة A<sub>x</sub> = W × D = 1.5W².
+                            <div class="math-block">
+                                1.5W² = 0.39<br>
+                                W = √(0.39 / 1.5) = 0.51 m<br>
+                                D = 1.5 × 0.51 = 0.76 m
+                            </div>
+                        </li>
+                        <li>
+                            <strong>حساب زمن المكوث (Detention time - t<sub>d</sub>):</strong> الوقت اللازم للنزول للقاع = العمق تقسيم سرعة الترسيب.
+                            <div class="math-block">
+                                t<sub>d</sub> = D / v<sub>s</sub> = 0.76 / 0.039 = 19.4 s
+                            </div>
+                        </li>
+                        <li>
+                            <strong>حساب الطول (L):</strong> الطول = زمن المكوث مضروباً بالسرعة الأفقية.
+                            <div class="math-block">
+                                L = t<sub>d</sub> × v = 19.4 × 0.3 = 5.8 m
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="trick-box">
+                        <h4>🛑 التريكات والفخوخ</h4>
+                        <p><strong>1. وحدات الـ Diameter:</strong> الدكتور يعطيك إياها (mm). لا تعوضها بـ 0.21! لازم تضربها بـ 10⁻³ لتصير (m).</p>
+                        <p><strong>2. وحدة الـ Flow:</strong> يعطيك 10,000 m³/d، وسرعة الجريان m/s. لازم تقسم التدفق على 86,400 عشان يتناسقون قبل قسمة الـ Area.</p>
+                    </div>
+
+                    <div class="calc-box">
+                        <h4>💡 استراتيجية الحاسبة (Casio fx-991CW)</h4>
+                        <p>قانون سرعة الترسيب طويل. استخدم الكسر، واكتب البسط والمقام كاملين. احفظ الناتج في الحاسبة بالضغط على <code>STO -> x</code> لتستخدم حرف الـ x مباشرة في خطوة زمن المكوث (t<sub>d</sub>) بدون تقريب ضار.</p>
+                    </div>
+
+                    <!-- Test Yourself -->
+                    <div class="test-yourself">
+                        <h3>📝 اختبر نفسك (محاكي الاختبار + حاسبة المعادلات)</h3>
+                        <div class="test-layout">
+                            <div class="capture-target" id="capture-env1">
+                                <div class="exact-question" dir="ltr">
+                                    Design a grit chamber to remove sand particles (ρp = 2650 kg/m³) with a mean diameter of 0.21 mm. Assume the sand is spherical and the temperature of the wastewater is 20 °C. The wastewater flow is 10,000 m³/d. A velocity of 0.3 m/s will be automatically maintained, and the depth must be 1.5 times the width at maximum flow.
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="canvas-env1" width="1000" height="600"></canvas>
+                                </div>
+                            </div>
+                            <div class="calc-container">
+                                <input type="text" class="calc-display" id="calc-env1" dir="ltr" placeholder="ex: x^2=0.39/1.5">
+                                <div class="calc-grid">
+                                    <button class="calc-btn op" onclick="calcIn('calc-env1','x')">x</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env1','(')">(</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env1',')')">)</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env1','=')">=</button>
+                                    <button class="calc-btn clear" onclick="calcClear('calc-env1')">AC</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env1','sin(')">sin</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','7')">7</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','8')">8</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','9')">9</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env1','/')">÷</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env1','cos(')">cos</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','4')">4</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','5')">5</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','6')">6</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env1','*')">×</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env1','tan(')">tan</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','1')">1</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','2')">2</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','3')">3</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env1','-')">-</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env1','^')">^</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','0')">0</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env1','.')">.</button>
+                                    <button class="calc-btn eq" onclick="calcEval('calc-env1')">حل</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env1','+')">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="test-actions">
+                            <button class="btn btn-export" onclick="exportTest('capture-env1', 'Grit_Chamber')">📥 تصدير كصورة (الحل + السؤال)</button>
+                            <button class="btn btn-clear" onclick="clearCanvas('canvas-env1')">🗑️ مسح اللوحة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Env Example 2 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h2>2. حوض الترسيب الأولي (Primary Sedimentation Tank)</h2>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="section-title">نص السؤال (كما في السلايدات)</div>
+                    <div class="exact-question">
+                        Determine the detention time (θ), overflow rate (v₀) and weir loading (WL) for a primary sedimentation tank with the following design data.<br>
+                        • Flow = 0.150 m³/s<br>
+                        • Length = 40 m (effective)<br>
+                        • Width = 10.0 m<br>
+                        • Liquid depth = 2.0 m<br>
+                        • Weir length = 75.0 m
+                    </div>
+
+                    <div class="section-title">شرح مبسط للسؤال</div>
+                    <p>معطيك أبعاد الحوض والتدفق، وطالب منك تحسب ٣ مقاييس كفاءة للحوض: مدة بقاء الماء، معدل الطفح، والتحميل على المفيض (Weir).</p>
+
+                    <div class="section-title">الكلمات المفتاحية (Givens)</div>
+                    <div class="keywords">
+                        <span class="keyword">detention time</span>
+                        <span class="keyword">overflow rate</span>
+                        <span class="keyword">weir loading</span>
+                    </div>
+
+                    <div class="section-title">خطوات الحل</div>
+                    <ul class="steps">
+                        <li>
+                            <strong>حساب زمن المكوث (Detention Time - θ):</strong> الحجم مقسوماً على التدفق.
+                            <div class="math-block">
+                                Volume (V) = L × W × D = 40 × 10 × 2 = 800 m³<br>
+                                θ = V / Q = 800 / 0.150 = 5333.33 s<br>
+                                θ (hours) = 5333.33 / 3600 = 1.5 h
+                            </div>
+                        </li>
+                        <li>
+                            <strong>حساب معدل الطفح السطحي (Overflow Rate - v₀):</strong> التدفق مقسوماً على المساحة السطحية (الطول × العرض).
+                            <div class="math-block">
+                                Area = L × W = 40 × 10 = 400 m²<br>
+                                v₀ = Q / Area = 0.150 / 400 = 0.000375 m/s<br>
+                                v₀ (per day) = 0.000375 × 86,400 = 32 m/day
+                            </div>
+                        </li>
+                        <li>
+                            <strong>حساب التحميل على المفيض (Weir Loading - WL):</strong> التدفق مقسوماً على طول المفيض.
+                            <div class="math-block">
+                                WL = Q / Weir length = 0.150 / 75 = 0.002 m³/s/m<br>
+                                WL (per day) = 0.002 × 86,400 = 173 m³/day/m
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="trick-box">
+                        <h4>🛑 التريكات والفخوخ</h4>
+                        <p><strong>الوحدات المعيارية:</strong> إذا تركت الأرقام بالثواني سينقصك الدكتور! الـ v₀ والـ WL دائماً تُحسب بـ <strong>m/day</strong> و <strong>m³/day/m</strong>. اضرب في 86,400 دائماً في النهاية.</p>
+                    </div>
+
+                    <div class="calc-box">
+                        <h4>💡 استراتيجية الحاسبة (Casio fx-991CW)</h4>
+                        <p>اضرب بـ <code>(60 × 60 × 24)</code> كقوس واحد إذا نسيت رقم 86,400. استخدم <code>Ans × 86400</code> فور خروج ناتج القسمة.</p>
+                    </div>
+
+                    <!-- Test Yourself -->
+                    <div class="test-yourself">
+                        <h3>📝 اختبر نفسك</h3>
+                        <div class="test-layout">
+                            <div class="capture-target" id="capture-env2">
+                                <div class="exact-question" dir="ltr">
+                                    Determine the detention time (θ), overflow rate (v₀) and weir loading (WL) for a primary sedimentation tank with the following design data.<br>
+                                    • Flow = 0.150 m³/s<br>
+                                    • Length = 40 m (effective)<br>
+                                    • Width = 10.0 m<br>
+                                    • Liquid depth = 2.0 m<br>
+                                    • Weir length = 75.0 m
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="canvas-env2" width="1000" height="600"></canvas>
+                                </div>
+                            </div>
+                            <div class="calc-container">
+                                <input type="text" class="calc-display" id="calc-env2" dir="ltr">
+                                <div class="calc-grid">
+                                    <button class="calc-btn op" onclick="calcIn('calc-env2','x')">x</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env2','(')">(</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env2',')')">)</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env2','=')">=</button>
+                                    <button class="calc-btn clear" onclick="calcClear('calc-env2')">AC</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env2','sin(')">sin</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','7')">7</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','8')">8</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','9')">9</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env2','/')">÷</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env2','cos(')">cos</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','4')">4</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','5')">5</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','6')">6</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env2','*')">×</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env2','tan(')">tan</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','1')">1</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','2')">2</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','3')">3</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env2','-')">-</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env2','^')">^</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','0')">0</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env2','.')">.</button>
+                                    <button class="calc-btn eq" onclick="calcEval('calc-env2')">حل</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env2','+')">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="test-actions">
+                            <button class="btn btn-export" onclick="exportTest('capture-env2', 'Primary_Settling')">📥 تصدير كصورة</button>
+                            <button class="btn btn-clear" onclick="clearCanvas('canvas-env2')">🗑️ مسح اللوحة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Env Example 3 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h2>3. عملية الحمأة المنشطة (Activated Sludge)</h2>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="section-title">نص السؤال (كما في السلايدات)</div>
+                    <div class="exact-question">
+                        Calculate the F/M ratio for a following situation and check whether it agrees with the nominal values.<br>
+                        • Flow (Q<sub>in</sub>) = 0.15 m³/s; BOD₅ (S<sub>in</sub>) = 84 mg/L;<br>
+                        • Volume of aeration tank = V = 970 m³; MLSS = X = 2000 mg/L.<br>
+                        Also If 5 days mean cell residence time (θ<sub>c</sub>) is to be maintained and sludge contained (X<sub>r</sub>) 5700 mg/L, what should the sludge waste rate (Q<sub>w</sub>)?
+                    </div>
+
+                    <div class="section-title">شرح مبسط للسؤال</div>
+                    <p>السؤال مقسوم لشقين: الأول يطلب حساب نسبة الغذاء للبكتيريا (F/M) وتقييمها. والثاني يطلب حساب معدل الهدر اليومي (Qw) لضمان أن عمر البكتيريا يظل 5 أيام.</p>
+
+                    <div class="section-title">الكلمات المفتاحية (Givens)</div>
+                    <div class="keywords">
+                        <span class="keyword">F/M ratio</span>
+                        <span class="keyword">mean cell residence time (θc)</span>
+                        <span class="keyword">sludge waste rate (Qw)</span>
+                    </div>
+
+                    <div class="section-title">خطوات الحل</div>
+                    <ul class="steps">
+                        <li>
+                            <strong>حساب نسبة الغذاء إلى الكتلة (F/M Ratio):</strong>
+                            <div class="math-block">
+                                Q<sub>in</sub> (m³/d) = 0.15 × 86,400 = 12,960 m³/d<br>
+                                F/M = (12,960 × 84) / (970 × 2000) = 0.56 mg/mg.d
+                            </div>
+                            *نطاق التصميم المعتمد هو (0.1 - 1.0)، إذاً 0.56 مقبول.*
+                        </li>
+                        <li>
+                            <strong>حساب معدل التخلص من الحمأة (Q<sub>w</sub>):</strong> نعلم أن عمر الخلية = (الكتلة الكلية في الحوض) تقسيم (الكتلة المهدرة يومياً).
+                            <div class="math-block">
+                                θ<sub>c</sub> = (V × X) / (Q<sub>w</sub> × X<sub>r</sub>)<br>
+                                5 = (970 × 2000) / (Q<sub>w</sub> × 5700)<br>
+                                Q<sub>w</sub> = (970 × 2000) / (5 × 5700) = 68.07 m³/d
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="trick-box">
+                        <h4>🛑 التريكات والفخوخ</h4>
+                        <p><strong>1. فخ التحويلات (mg/L):</strong> لا تلمس الـ mg/L ولا تحولها لـ Kg! البسط فيه mg/L والمقام فيه mg/L، يلغون بعض.</p>
+                        <p><strong>2. فخ التدفق (Flow):</strong> يجب تحويل الـ Q من ثواني إلى أيام (بالضرب في 86,400) لأن الـ F/M تقاس لكل يوم.</p>
+                    </div>
+
+                    <div class="calc-box">
+                        <h4>💡 استراتيجية الحاسبة (Casio fx-991CW)</h4>
+                        <p>لإيجاد المجهول Qw بسرعة اكتب المعادلة كما هي: <code>5 = (970 × 2000) / (x × 5700)</code> ثم اضغط <code>SHIFT + SOLVE (CALC)</code>.</p>
+                    </div>
+
+                    <!-- Test Yourself -->
+                    <div class="test-yourself">
+                        <h3>📝 اختبر نفسك</h3>
+                        <div class="test-layout">
+                            <div class="capture-target" id="capture-env3">
+                                <div class="exact-question" dir="ltr">
+                                    Calculate the F/M ratio for a following situation and check whether it agrees with the nominal values.<br>
+                                    • Flow (Qin) = 0.15 m³/s; BOD₅ (Sin) = 84 mg/L;<br>
+                                    • Volume of aeration tank = V = 970 m³; MLSS = X = 2000 mg/L.<br>
+                                    Also If 5 days mean cell residence time (θc) is to be maintained and sludge contained (Xr) 5700 mg/L, what should the sludge waste rate (Qw)?
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="canvas-env3" width="1000" height="600"></canvas>
+                                </div>
+                            </div>
+                            <div class="calc-container">
+                                <input type="text" class="calc-display" id="calc-env3" dir="ltr" placeholder="ex: 5=(970*2000)/(x*5700)">
+                                <div class="calc-grid">
+                                    <button class="calc-btn op" onclick="calcIn('calc-env3','x')">x</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env3','(')">(</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env3',')')">)</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env3','=')">=</button>
+                                    <button class="calc-btn clear" onclick="calcClear('calc-env3')">AC</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env3','sin(')">sin</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','7')">7</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','8')">8</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','9')">9</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env3','/')">÷</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env3','cos(')">cos</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','4')">4</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','5')">5</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','6')">6</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env3','*')">×</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env3','tan(')">tan</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','1')">1</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','2')">2</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','3')">3</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env3','-')">-</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-env3','^')">^</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','0')">0</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-env3','.')">.</button>
+                                    <button class="calc-btn eq" onclick="calcEval('calc-env3')">حل</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-env3','+')">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="test-actions">
+                            <button class="btn btn-export" onclick="exportTest('capture-env3', 'Activated_Sludge')">📥 تصدير كصورة</button>
+                            <button class="btn btn-clear" onclick="clearCanvas('canvas-env3')">🗑️ مسح اللوحة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==============================================
+             HYDROLOGY TAB
+             ============================================== -->
+        <div id="hydro" class="tab-content">
+            
+            <div class="alert">
+                <h3>⚠️ قسم المراجعة: مصطلحات وفخوخ المياه الجوفية</h3>
+                <ul>
+                    <li><strong>السرعات الثلاث:</strong><br>
+                        1. Specific Discharge (Darcy Velocity): <span style="direction:ltr; display:inline-block;">v = Q/A = -K(dh/dl)</span><br>
+                        2. Average linear (True/Pore) velocity: <span style="direction:ltr; display:inline-block;">v_a = v/n</span> (تُستخدم لحساب زمن المتتبع Tracer).<br>
+                        3. Flow rate per unit width: <span style="direction:ltr; display:inline-block;">q = v × b = -T(dh/dl)</span>.
+                    </li>
+                    <li><strong>الإشارة السالبة:</strong> السالب في قانون دارسي يدل فيزيائياً على أن الجريان يتجه من المنسوب العالي للمنخفض.</li>
+                </ul>
+            </div>
+
+            <!-- Hydro Example 1 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h2>1. تطبيق قانون دارسي الأساسي</h2>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="section-title">نص السؤال (كما في السلايدات)</div>
+                    <div class="exact-question">
+                        In this situation, water level measurements made in the monitoring wells located along the flow path of the ground water indicate that the average head loss is 0.1 ft in every 100 ft of travel. Fine Sand Aquifer: K = 15 ft/day & n = 30%. Find the Darcy velocity and true velocity.
+                    </div>
+
+                    <div class="section-title">شرح مبسط للسؤال</div>
+                    <p>الماء ينزل بمقدار 0.1 قدم لكل 100 قدم يقطعها. يبي منك تحسب سرعة الجريان العامة (سرعة دارسي) والسرعة الحقيقية للماء بين فراغات التربة.</p>
+
+                    <div class="section-title">الكلمات المفتاحية (Givens)</div>
+                    <div class="keywords">
+                        <span class="keyword">head loss is 0.1 ft</span>
+                        <span class="keyword">every 100 ft of travel</span>
+                        <span class="keyword">Darcy velocity</span>
+                        <span class="keyword">true velocity</span>
+                    </div>
+
+                    <div class="section-title">خطوات الحل</div>
+                    <ul class="steps">
+                        <li>
+                            <strong>الاستنتاج المباشر (الانحدار الهيدروليكي i):</strong> نقسم فرق المنسوب على المسافة.
+                            <div class="math-block">i = dh / dl = 0.1 / 100 = 0.001 ft/ft</div>
+                        </li>
+                        <li>
+                            <strong>الخطوة الأولى (Specific Discharge - Darcy Velocity):</strong> نضرب التوصيل (K) في الانحدار (i).
+                            <div class="math-block">v = K × i = 15 × 0.001 = 0.015 ft/day</div>
+                        </li>
+                        <li>
+                            <strong>الخطوة الثانية (True Velocity - v<sub>a</sub>):</strong> نقسم سرعة دارسي على المسامية (n).
+                            <div class="math-block">v<sub>a</sub> = v / n = 0.015 / 0.30 = 0.05 ft/day</div>
+                        </li>
+                        <li>
+                            <strong>استنتاج إضافي (لو طلب الزمن t):</strong> نقسم المسافة المقطوعة على السرعة الحقيقية.
+                            <div class="math-block">t = L / v<sub>a</sub> = 100 / 0.05 = 2000 days</div>
+                        </li>
+                    </ul>
+
+                    <div class="trick-box">
+                        <h4>🛑 التريكات والفخوخ</h4>
+                        <p>السرعة الحقيقية (True velocity) أحياناً يسميها (Pore velocity) أو (Seepage velocity). احفظ هذي المسميات لأنها كلها نفس القانون (v/n).</p>
+                    </div>
+
+                    <div class="calc-box">
+                        <h4>💡 استراتيجية الحاسبة (Casio fx-991CW)</h4>
+                        <p>العمليات هنا بسيطة، لكن تعود تكتب 30% كـ 0.3 في الحاسبة لتجنب أخطاء زر النسبة المئوية.</p>
+                    </div>
+
+                    <!-- Test Yourself -->
+                    <div class="test-yourself">
+                        <h3>📝 اختبر نفسك</h3>
+                        <div class="test-layout">
+                            <div class="capture-target" id="capture-hydro1">
+                                <div class="exact-question" dir="ltr">
+                                    In this situation, water level measurements made in the monitoring wells located along the flow path of the ground water indicate that the average head loss is 0.1 ft in every 100 ft of travel. Fine Sand Aquifer: K = 15 ft/day & n = 30%. Find the Darcy velocity and true velocity.
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="canvas-hydro1" width="1000" height="600"></canvas>
+                                </div>
+                            </div>
+                            <div class="calc-container">
+                                <input type="text" class="calc-display" id="calc-hydro1" dir="ltr">
+                                <div class="calc-grid">
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro1','x')">x</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro1','(')">(</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro1',')')">)</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro1','=')">=</button>
+                                    <button class="calc-btn clear" onclick="calcClear('calc-hydro1')">AC</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro1','sin(')">sin</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','7')">7</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','8')">8</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','9')">9</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro1','/')">÷</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro1','cos(')">cos</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','4')">4</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','5')">5</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','6')">6</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro1','*')">×</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro1','tan(')">tan</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','1')">1</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','2')">2</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','3')">3</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro1','-')">-</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro1','^')">^</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','0')">0</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro1','.')">.</button>
+                                    <button class="calc-btn eq" onclick="calcEval('calc-hydro1')">حل</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro1','+')">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="test-actions">
+                            <button class="btn btn-export" onclick="exportTest('capture-hydro1', 'Darcy_Basic')">📥 تصدير كصورة</button>
+                            <button class="btn btn-clear" onclick="clearCanvas('canvas-hydro1')">🗑️ مسح اللوحة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hydro Example 2 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h2>2. الخزان المحصور وزمن مادة التتبع (Tracer)</h2>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="section-title">نص السؤال (كما في السلايدات)</div>
+                    <div class="exact-question">
+                        A confined aquifer with a porosity of 0.15 is 30 m thick. The potentiometric surface elevation at two observation wells 1,000 m apart are 52.35 m and 56.90 m. If the horizontal hydraulic conductivity of the aquifer is 25 m/day, determine the flow rate per unit width of the aquifer, specific discharge, and average linear velocity of the flow assuming steady unidirectional flow. How long would it take for a tracer to travel the distance between the observation wells?
+                    </div>
+
+                    <div class="section-title">شرح مبسط للسؤال</div>
+                    <p>عندنا خزان مياه جوفية محصور ومعروف سُمكه ومساميته. وضعنا بئرين لمراقبة المنسوب. يبي منك تحسب التدفق لوحدة العرض، ثم السرعة الظاهرية، ثم السرعة الحقيقية، وأخيراً: لو رمينا صبغة (Tracer) بالبئر الأول، متى توصل للبئر الثاني؟</p>
+
+                    <div class="section-title">الكلمات المفتاحية (Givens)</div>
+                    <div class="keywords">
+                        <span class="keyword">porosity = 0.15</span>
+                        <span class="keyword">30 m thick (b = 30)</span>
+                        <span class="keyword">flow rate per unit width (q)</span>
+                        <span class="keyword">travel time for a tracer</span>
+                    </div>
+
+                    <div class="section-title">خطوات الحل</div>
+                    <ul class="steps">
+                        <li>
+                            <strong>معدل التدفق لكل وحدة عرض (q):</strong>
+                            <div class="math-block">
+                                q = -Kb × (dh / dl)<br>
+                                dh = 56.90 - 52.35 = 4.55 m<br>
+                                q = -(25)(30) × (-4.55 / 1000) = 3.4125 m³/day/m
+                            </div>
+                        </li>
+                        <li>
+                            <strong>السرعة الظاهرية (Specific Discharge - v):</strong>
+                            <div class="math-block">v = q / b = 3.4125 / 30 = 0.11375 m/day</div>
+                        </li>
+                        <li>
+                            <strong>السرعة الحقيقية (Average linear velocity - v<sub>a</sub>):</strong>
+                            <div class="math-block">v<sub>a</sub> = v / n = 0.11375 / 0.15 = 0.7583 m/day</div>
+                        </li>
+                        <li>
+                            <strong>الزمن المستغرق للمتتبع (Travel Time - t):</strong> نستخدم السرعة الحقيقية دائماً مع المتتبع لأنه يتحرك داخل الفراغات.
+                            <div class="math-block">t = L / v<sub>a</sub> = 1000 / 0.7583 = 1318.7 days ≈ 1319 days</div>
+                        </li>
+                    </ul>
+
+                    <div class="trick-box">
+                        <h4>🛑 التريكات والفخوخ</h4>
+                        <p>أكبر فخ يطيح فيه الطلاب هنا هو <strong>التقريب المبكر</strong>. لا تقرب سرعة دارسي (0.11375 إلى 0.113) لأنها راح تغير السرعة الحقيقية، وبالتالي الزمن راح يتغير بشكل ملحوظ.</p>
+                    </div>
+
+                    <div class="calc-box">
+                        <h4>💡 استراتيجية الحاسبة (Casio fx-991CW)</h4>
+                        <p>استخدم زر <code>Ans</code>: بعد ما تطلع قيمة v، اضغط <code>Ans ÷ 0.15</code> ليطلع لك v<sub>a</sub>، وبعدها اكتب <code>1000 ÷ Ans</code> ليطلع لك الزمن بأقصى دقة.</p>
+                    </div>
+
+                    <!-- Test Yourself -->
+                    <div class="test-yourself">
+                        <h3>📝 اختبر نفسك</h3>
+                        <div class="test-layout">
+                            <div class="capture-target" id="capture-hydro2">
+                                <div class="exact-question" dir="ltr">
+                                    A confined aquifer with a porosity of 0.15 is 30 m thick. The potentiometric surface elevation at two observation wells 1,000 m apart are 52.35 m and 56.90 m. If the horizontal hydraulic conductivity of the aquifer is 25 m/day, determine the flow rate per unit width of the aquifer, specific discharge, and average linear velocity of the flow assuming steady unidirectional flow. How long would it take for a tracer to travel the distance between the observation wells?
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="canvas-hydro2" width="1000" height="600"></canvas>
+                                </div>
+                            </div>
+                            <div class="calc-container">
+                                <input type="text" class="calc-display" id="calc-hydro2" dir="ltr">
+                                <div class="calc-grid">
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro2','x')">x</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro2','(')">(</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro2',')')">)</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro2','=')">=</button>
+                                    <button class="calc-btn clear" onclick="calcClear('calc-hydro2')">AC</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro2','sin(')">sin</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','7')">7</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','8')">8</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','9')">9</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro2','/')">÷</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro2','cos(')">cos</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','4')">4</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','5')">5</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','6')">6</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro2','*')">×</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro2','tan(')">tan</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','1')">1</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','2')">2</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','3')">3</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro2','-')">-</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro2','^')">^</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','0')">0</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro2','.')">.</button>
+                                    <button class="calc-btn eq" onclick="calcEval('calc-hydro2')">حل</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro2','+')">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="test-actions">
+                            <button class="btn btn-export" onclick="exportTest('capture-hydro2', 'Confined_Tracer')">📥 تصدير كصورة</button>
+                            <button class="btn btn-clear" onclick="clearCanvas('canvas-hydro2')">🗑️ مسح اللوحة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hydro Example 3 -->
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h2>3. اختبار العينة الاسطوانية</h2>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="card-body">
+                    <div class="section-title">نص السؤال (كما في السلايدات)</div>
+                    <div class="exact-question">
+                        A field sample of an aquifer is packed in a test cylinder. The cylinder has a length of 120 cm and a diameter of 12 cm. The field sample with a porosity of 0.24 is tested under a constant head difference of 160 cm with water at 10 °C. If the estimated hydraulic conductivity of the sample is 30 m/day, calculate (a) the expected total discharge, (b) the specific discharge, (c) the average flow velocity, and (d) the hydraulic gradient along the cylinder.
+                    </div>
+
+                    <div class="section-title">شرح مبسط للسؤال</div>
+                    <p>أخذنا عينة تربة ووضعناها في اسطوانة بالمختبر وسلطنا عليها ماء. يبينا نحسب المساحة والميل، ثم نطبق قوانين دارسي لحساب التدفق الكلي والسرعتين (الظاهرية والحقيقية).</p>
+
+                    <div class="section-title">الكلمات المفتاحية (Givens)</div>
+                    <div class="keywords">
+                        <span class="keyword">packed in a test cylinder</span>
+                        <span class="keyword">length = 120 cm</span>
+                        <span class="keyword">diameter = 12 cm</span>
+                        <span class="keyword">head difference = 160 cm</span>
+                    </div>
+
+                    <div class="section-title">خطوات الحل</div>
+                    <ul class="steps">
+                        <li>
+                            <strong>تحويل الوحدات (خطوة صفرية مهمة جداً):</strong> التوصيل (K) بالمتر، فلازم نحول كل الـ cm إلى m بالقسمة على 100.
+                            <div class="math-block">
+                                L = 1.2 m, D = 0.12 m, dh = 1.6 m
+                            </div>
+                        </li>
+                        <li>
+                            <strong>حساب مساحة الاسطوانة (Cross-sectional Area - A):</strong>
+                            <div class="math-block">A = (π × 0.12²) / 4 = 0.01131 m²</div>
+                        </li>
+                        <li>
+                            <strong>(d) الانحدار الهيدروليكي (Hydraulic gradient):</strong>
+                            <div class="math-block">i = dh / L = 1.6 / 1.2 = 1.333</div>
+                        </li>
+                        <li>
+                            <strong>(a) التدفق الكلي (Total discharge - Q):</strong>
+                            <div class="math-block">Q = -K × A × (-i) = 30 × 0.01131 × 1.333 = 0.4524 m³/day</div>
+                        </li>
+                        <li>
+                            <strong>(b) السرعة الظاهرية (Specific discharge - v):</strong>
+                            <div class="math-block">v = K × i = 30 × 1.333 = 40 m/day</div>
+                        </li>
+                        <li>
+                            <strong>(c) السرعة الحقيقية (Average flow velocity - v<sub>a</sub>):</strong>
+                            <div class="math-block">v<sub>a</sub> = v / n = 40 / 0.24 = 166.67 m/day</div>
+                        </li>
+                    </ul>
+
+                    <div class="trick-box">
+                        <h4>🛑 التريكات والفخوخ</h4>
+                        <p>السؤال هذا كله <strong>فخ وحدات</strong>! لو نسيت تحول قطر الاسطوانة من 12 cm إلى 0.12 m، المساحة بتطلع غلط. أيضاً، درجة الحرارة (10 °C) معطى تشتيتي ولا تُستخدم في قوانين دارسي.</p>
+                    </div>
+
+                    <div class="calc-box">
+                        <h4>💡 استراتيجية الحاسبة (Casio fx-991CW)</h4>
+                        <p>استخدم الكسر جاهز <code>(π × 0.12²) / 4</code> واحفظ المساحة بحرف <code>A</code> للسرعة، واحفظ الانحدار بحرف <code>B</code> لسهولة الضرب: <code>30 × A × B</code>.</p>
+                    </div>
+
+                    <!-- Test Yourself -->
+                    <div class="test-yourself">
+                        <h3>📝 اختبر نفسك</h3>
+                        <div class="test-layout">
+                            <div class="capture-target" id="capture-hydro3">
+                                <div class="exact-question" dir="ltr">
+                                    A field sample of an aquifer is packed in a test cylinder. The cylinder has a length of 120 cm and a diameter of 12 cm. The field sample with a porosity of 0.24 is tested under a constant head difference of 160 cm with water at 10 °C. If the estimated hydraulic conductivity of the sample is 30 m/day, calculate (a) the expected total discharge, (b) the specific discharge, (c) the average flow velocity, and (d) the hydraulic gradient along the cylinder.
+                                </div>
+                                <div class="canvas-container">
+                                    <canvas id="canvas-hydro3" width="1000" height="600"></canvas>
+                                </div>
+                            </div>
+                            <div class="calc-container">
+                                <input type="text" class="calc-display" id="calc-hydro3" dir="ltr">
+                                <div class="calc-grid">
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro3','x')">x</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro3','(')">(</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro3',')')">)</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro3','=')">=</button>
+                                    <button class="calc-btn clear" onclick="calcClear('calc-hydro3')">AC</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro3','sin(')">sin</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','7')">7</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','8')">8</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','9')">9</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro3','/')">÷</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro3','cos(')">cos</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','4')">4</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','5')">5</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','6')">6</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro3','*')">×</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro3','tan(')">tan</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','1')">1</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','2')">2</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','3')">3</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro3','-')">-</button>
+                                    
+                                    <button class="calc-btn func" onclick="calcIn('calc-hydro3','^')">^</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','0')">0</button>
+                                    <button class="calc-btn" onclick="calcIn('calc-hydro3','.')">.</button>
+                                    <button class="calc-btn eq" onclick="calcEval('calc-hydro3')">حل</button>
+                                    <button class="calc-btn op" onclick="calcIn('calc-hydro3','+')">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="test-actions">
+                            <button class="btn btn-export" onclick="exportTest('capture-hydro3', 'Test_Cylinder')">📥 تصدير كصورة</button>
+                            <button class="btn btn-clear" onclick="clearCanvas('canvas-hydro3')">🗑️ مسح اللوحة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // --- Tab Logic ---
+        function openTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        // --- Accordion Logic ---
+        function toggleCard(header) {
+            const card = header.parentElement;
+            document.querySelectorAll('.card').forEach(c => {
+                if(c !== card) c.classList.remove('open');
+            });
+            card.classList.toggle('open');
+        }
+
+        // --- Calculator Logic ---
+        function calcIn(id, val) {
+            document.getElementById(id).value += val;
+        }
+        
+        function calcClear(id) {
+            document.getElementById(id).value = '';
+        }
+        
+        function calcEval(id) {
+            const disp = document.getElementById(id);
+            let expr = disp.value;
+            try {
+                // استبدال الرموز المرئية إلى دوال جافاسكربت جاهزة
+                let cleanExpr = expr.replace(/×/g, '*')
+                                    .replace(/÷/g, '/')
+                                    .replace(/\^/g, '**')
+                                    .replace(/sin\(/g, 'Math.sin(')
+                                    .replace(/cos\(/g, 'Math.cos(')
+                                    .replace(/tan\(/g, 'Math.tan(');
+
+                // التحقق: هل هي معادلة (تحتوي على علامة يساوي) أم مجرد عملية حسابية؟
+                if(cleanExpr.includes('=')) {
+                    let parts = cleanExpr.split('=');
+                    if(parts.length !== 2) throw new Error();
+                    
+                    // دالة لاستخراج الفرق بين الطرفين (يجب أن يصل للصفر)
+                    let f = (x_val) => {
+                        let lhs = parts[0].replace(/x/g, `(${x_val})`);
+                        let rhs = parts[1].replace(/x/g, `(${x_val})`);
+                        return eval(lhs) - eval(rhs);
+                    };
+                    
+                    // استخدام خوارزمية Secant Method الرياضية لحل المعادلة
+                    let x0 = 1, x1 = 500; 
+                    for(let i=0; i < 100; i++) {
+                        let fx0 = f(x0), fx1 = f(x1);
+                        if (Math.abs(fx1) < 1e-6) { disp.value = "x = " + Number(x1.toFixed(5)); return; }
+                        if (fx1 - fx0 === 0) break;
+                        let x2 = x1 - fx1 * (x1 - x0) / (fx1 - fx0);
+                        x0 = x1; 
+                        x1 = x2;
+                    }
+                    disp.value = "x = " + Number(x1.toFixed(5));
+                } else {
+                    // عملية حسابية عادية
+                    let result = eval(cleanExpr);
+                    if(Number.isInteger(result)) disp.value = result;
+                    else disp.value = Number(result.toFixed(6));
+                }
+            } catch(e) {
+                disp.value = 'Error';
+            }
+        }
+
+        // --- Canvas Drawing Logic ---
+        document.querySelectorAll('canvas').forEach(canvas => {
+            const ctx = canvas.getContext('2d');
+            
+            // جعل خلفية اللوحة باللون الأسود العميق (Dark Slate/Black)
+            ctx.fillStyle = '#111827';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            let isDrawing = false;
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+                
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
+            }
+
+            function startDraw(e) {
+                isDrawing = true;
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                if(e.cancelable) e.preventDefault(); 
+            }
+
+            function draw(e) {
+                if (!isDrawing) return;
+                const pos = getPos(e);
+                ctx.lineTo(pos.x, pos.y);
+                // الكتابة باللون الأبيض لتكون واضحة
+                ctx.strokeStyle = '#ffffff'; 
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+                if(e.cancelable) e.preventDefault();
+            }
+
+            function stopDraw(e) {
+                if (isDrawing) {
+                    ctx.stroke();
+                    ctx.closePath();
+                    isDrawing = false;
+                }
+            }
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDraw);
+            canvas.addEventListener('mouseout', stopDraw);
+
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', draw, { passive: false });
+            canvas.addEventListener('touchend', stopDraw);
+        });
+
+        // --- Clear Canvas ---
+        function clearCanvas(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            // عند المسح ترجع اللوحة للون الأسود العميق
+            ctx.fillStyle = '#111827';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // --- Export Feature ---
+        function exportTest(targetId, filenamePrefix) {
+            const targetElement = document.getElementById(targetId);
+            const originalBorder = targetElement.style.border;
+            targetElement.style.border = 'none'; 
+            
+            html2canvas(targetElement, {
+                scale: 2, 
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                targetElement.style.border = originalBorder;
+                const link = document.createElement('a');
+                link.download = filenamePrefix + '_Solution_' + new Date().getTime() + '.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
